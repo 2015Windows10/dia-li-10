@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Website học Địa lí 10 — Kết nối tri thức với cuộc sống: tóm tắt bài học, flashcard, trắc nghiệm và thuật ngữ.">
+<title>Địa lí 10 — Học tập tương tác</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Địa lí 10 — trang chủ">
+    <span class="brand-badge" aria-hidden="true">10</span>
+    <span><strong>ĐỊA LÍ 10</strong><small>Kết nối tri thức với cuộc sống</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Điều hướng chính">
+    <a href="#bai-hoc">Bài học</a>
+    <a href="#flashcard">Flashcard</a>
+    <a href="#trac-nghiem">Trắc nghiệm</a>
+    <a href="#thuat-ngu">Thuật ngữ</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Sách giáo khoa · Nhà xuất bản Giáo dục Việt Nam</p>
+      <h1>Học Địa lí 10<br>theo từng bài trong sách</h1>
+      <p>Trang học tập được xây dựng từ SGK <strong>Địa lí 10 (Kết nối tri thức với cuộc sống)</strong>:
+      tóm tắt kiến thức trọng tâm của 40 bài, kèm flashcard thuật ngữ và câu hỏi trắc nghiệm tự luyện.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#bai-hoc">Bắt đầu học</a>
+        <a class="btn btn-ghost" href="#trac-nghiem">Làm trắc nghiệm</a>
+      </div>
+      <div class="progress-box" aria-live="polite">
+        <div class="progress-label"><span>Tiến độ học tập của bạn</span><strong id="progressText">0 / 40 bài</strong></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <p class="progress-hint">Đánh dấu “Đã học” ở mỗi bài — tiến độ được lưu ngay trên trình duyệt.</p>
+      </div>
+    </div>
+    <div class="hero-earth" aria-hidden="true">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Quả địa cầu">
+        <circle cx="160" cy="160" r="138" class="earth-ocean"/>
+        <path class="earth-land" d="M70 110c30-28 70-34 98-18 22 12 20 34 2 48-16 12-12 30-30 38-20 9-46-2-56-20-9-16-26-34-14-48z"/>
+        <path class="earth-land" d="M190 96c26-14 62-6 78 16 15 21 4 44-16 56-18 11-42 8-56-6-16-16-24-52-6-66z"/>
+        <path class="earth-land" d="M120 196c24-10 56-4 70 14 12 15 4 36-14 46-20 11-48 6-62-8-14-15-14-42 6-52z"/>
+        <ellipse cx="160" cy="160" rx="138" ry="52" class="earth-lat"/>
+        <ellipse cx="160" cy="160" rx="62" ry="138" class="earth-lat"/>
+        <line x1="22" y1="160" x2="298" y2="160" class="earth-lat"/>
+        <line x1="160" y1="22" x2="160" y2="298" class="earth-lat"/>
+      </svg>
+      <p class="earth-caption">Trái Đất — hành tinh của hệ Mặt Trời</p>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Tổng quan sách">
+    <div><strong>3</strong><span>Phần nội dung</span></div>
+    <div><strong>13</strong><span>Chương</span></div>
+    <div><strong>40</strong><span>Bài học</span></div>
+    <div><strong>114</strong><span>Trang trong sách</span></div>
+  </section>
+
+  <section id="bai-hoc" class="section">
+    <div class="section-head">
+      <h2>Nội dung bài học</h2>
+      <p>Bấm vào một bài để xem tóm tắt trọng tâm, ý chính cần nhớ và từ khóa. Số trang là số trang in trong SGK.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search-box">
+        <span class="sr-only">Tìm bài học</span>
+        <input id="searchInput" type="search" placeholder="Tìm theo tên bài, chương… (ví dụ: thạch quyển)" autocomplete="off">
+      </label>
+      <div class="filters" role="group" aria-label="Lọc theo phần">
+        <button class="chip active" data-filter="all" type="button">Tất cả</button>
+        <button class="chip" data-filter="chung" type="button">Vấn đề chung</button>
+        <button class="chip" data-filter="tunhien" type="button">Địa lí tự nhiên</button>
+        <button class="chip" data-filter="ktxh" type="button">Kinh tế — xã hội</button>
+      </div>
+    </div>
+    <p id="resultCount" class="result-count" aria-live="polite"></p>
+    <div id="lessonGrid" class="lesson-grid"></div>
+    <p id="emptyState" class="empty-state" hidden>Không tìm thấy bài nào khớp. Thử từ khóa khác, ví dụ “khí quyển” hay “dân số”.</p>
+  </section>
+
+  <section id="flashcard" class="section section-alt">
+    <div class="section-head">
+      <h2>Flashcard thuật ngữ</h2>
+      <p>Bấm vào thẻ để lật mặt sau. Ôn nhanh các khái niệm cốt lõi trước khi làm bài kiểm tra.</p>
+    </div>
+    <div class="flashcard-wrap">
+      <button id="flashCard" class="flashcard" type="button" aria-live="polite">
+        <span class="flashcard-inner">
+          <span class="flashcard-face flashcard-front">
+            <small>Thuật ngữ — bấm để xem định nghĩa</small>
+            <strong id="flashFront">Thạch quyển</strong>
+          </span>
+          <span class="flashcard-face flashcard-back">
+            <small>Định nghĩa</small>
+            <span id="flashBack"></span>
+          </span>
+        </span>
+      </button>
+      <div class="flashcard-controls">
+        <button id="flashPrev" class="btn btn-ghost" type="button">← Thẻ trước</button>
+        <span id="flashCounter" aria-live="polite"></span>
+        <button id="flashNext" class="btn btn-primary" type="button">Thẻ tiếp →</button>
+      </div>
+      <button id="flashShuffle" class="btn btn-ghost" type="button">Trộn thẻ</button>
+    </div>
+  </section>
+
+  <section id="trac-nghiem" class="section">
+    <div class="section-head">
+      <h2>Trắc nghiệm tự luyện</h2>
+      <p>31 câu hỏi bám nội dung SGK (Bài 1–40). Chọn đáp án để xem ngay đúng/sai và phần giải thích.</p>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-top">
+        <span id="quizCounter">Câu 1 / 20</span>
+        <span id="quizScore">Điểm: 0</span>
+      </div>
+      <div class="progress-bar quiz-progress"><div id="quizFill"></div></div>
+      <h3 id="quizQuestion"></h3>
+      <div id="quizOptions" class="quiz-options"></div>
+      <p id="quizExplain" class="quiz-explain" aria-live="polite"></p>
+      <div class="quiz-actions">
+        <button id="quizNext" class="btn btn-primary" type="button" disabled>Câu tiếp theo</button>
+        <button id="quizRestart" class="btn btn-ghost" type="button">Làm lại từ đầu</button>
+      </div>
+      <div id="quizResult" class="quiz-result" hidden></div>
+    </div>
+  </section>
+
+  <section id="thuat-ngu" class="section section-alt">
+    <div class="section-head">
+      <h2>Bảng thuật ngữ tiêu biểu</h2>
+      <p>Trích lọc từ các bài trong sách — tìm nhanh ý nghĩa của từng khái niệm.</p>
+    </div>
+    <label class="search-box glossary-search">
+      <span class="sr-only">Tìm thuật ngữ</span>
+      <input id="glossarySearch" type="search" placeholder="Tìm thuật ngữ… (ví dụ: nội lực)" autocomplete="off">
+    </label>
+    <dl id="glossaryList" class="glossary-list"></dl>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>Địa lí 10 — Kết nối tri thức với cuộc sống</strong> · Tổng Chủ biên: Lê Huỳnh; đồng Chủ biên: Lê Huỳnh — Nguyễn Việt Khôi.</p>
+  <p>Nội dung tóm tắt phục vụ học tập, xây dựng từ SGK Địa lí 10 — Kết nối tri thức với cuộc sống:
+  file mẫu “SGK Địa lí 10-mau.pdf” (nội dung đến trang 58, Bài 1–19) và file PDF bổ sung từ Bài 20
+  (trang 60–113, gồm Bảng tra cứu thuật ngữ). Toàn bộ 40 bài đều tóm tắt theo sách.</p>
+  <p>HTML5 · CSS · JavaScript thuần — mở <code>index.html</code> trong trình duyệt, không cần cài đặt.</p>
+</footer>
+
+<div id="lessonModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-panel">
+    <button class="modal-close" data-close type="button" aria-label="Đóng">×</button>
+    <p id="modalMeta" class="eyebrow"></p>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button id="modalDone" class="btn btn-primary" type="button">Đánh dấu đã học</button>
+      <button class="btn btn-ghost" data-close type="button">Đóng</button>
+    </div>
+  </article>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
